@@ -1,0 +1,26 @@
+name: wf_dev_pr
+on: 
+  pull_request:
+    branches:
+      - develop
+jobs:
+  pr_dev_jobs:
+    runs-on: ubuntu-latest
+    steps:
+      name: Welcome Step
+      run: echo "Welcome to github Action"
+      name: Job1 Second Step
+      run: echo "This is step 2"
+      name: job1 third step
+      run: echo "this is third step"
+  second_job:
+    runs-on: ubuntu-latest
+    steps:
+      name: Clone Repo
+      uses: actions/checkout@v6
+      name: see branches
+      run: git branch
+      name: git & node version
+      run: | #this is used to add multiple comands
+        git --version
+        node --version
